@@ -57,22 +57,90 @@ def polynomial_features(X: np.ndarray, degree: int) -> np.ndarray:
 
     return X_new
 
-
-def euclidean_distance(x: np.ndarray, y: np.ndarray) -> float | np.floating:
+class DistanceMetrics:
     """
-    Calculate the Euclidean distance between 1-to-1 or 1-to-many cases.
-    - If x and y are both 1D arrays, returns a scaler.
-    - If x is a 1D array and y is a 2D array, returns a 1D array
+    A class containing some distance metrics functions.
     """
-    x = np.asarray(x)
-    y = np.asarray(y)
+    @staticmethod
+    def euclidean_distance(x: np.ndarray, y: np.ndarray) -> float | np.floating:
+        """
+        Calculate the Euclidean distance between 1-to-1 or 1-to-many cases.
+        - If x and y are both 1D arrays, returns a scaler.
+        - If x is a 1D array and y is a 2D array, returns a 1D array
+        """
+        x = np.asarray(x)
+        y = np.asarray(y)
 
-    diff = x - y
-    # the diff is 1d means both arrays are 1d
-    if diff.ndim == 1:
-        return np.linalg.norm(diff)
-    # The diff is 2d means at least one array is 2d, need to specify axis
-    elif diff.ndim == 2:
-        return np.linalg.norm(diff, axis=1)
-    else:
-        raise ValueError("Input array must be 1D or 2D.")
+        diff = x - y
+        # the diff is 1d means both arrays are 1d
+        if diff.ndim == 1:
+            return np.linalg.norm(diff)
+        # The diff is 2d means at least one array is 2d, need to specify axis
+        elif diff.ndim == 2:
+            return np.linalg.norm(diff, axis=1)
+        else:
+            raise ValueError("Input array must be two 1D arrays or a 1D array and 1 2D array.")
+
+    @staticmethod
+    def manhattan_distance(x: np.ndarray, y: np.ndarray) -> float | np.floating:
+        """
+        Calculate the Manhattan distance between 1-to-1 or 1-to-many cases.
+        - If x and y are both 1D arrays, returns a scaler.
+        - If x is a 1D array and y is a 2D array, returns a 1D array
+        """
+        x = np.asarray(x)
+        y = np.asarray(y)
+
+        diff = x - y
+        # the diff is 1d means both arrays are 1d
+        if diff.ndim == 1:
+            return np.linalg.norm(diff, ord=1)
+        # The diff is 2d means at least one array is 2d, need to specify axis
+        elif diff.ndim == 2:
+            return np.linalg.norm(diff, ord=1, axis=1)
+        else:
+            raise ValueError("Input array must be two 1D arrays or a 1D array and 1 2D array.")
+
+    @staticmethod
+    def cosine_similarity(x: np.ndarray, y: np.ndarray) -> float | np.floating:
+        """
+        Calculate the cosine similarity between 1-to-1 or 1-to-many cases.
+        - If x and y are both 1D arrays, returns a scaler.
+        - If x is a 1D array and y is a 2D array, returns a 1D array
+        """
+        x = np.asarray(x)
+        y = np.asarray(y)
+        eps = 1e-15
+
+        # 1-to-1 calculation
+        if x.ndim == 1 and y.ndim == 1:
+            numerator = np.sum(x * y)
+            denominator = np.linalg.norm(x) * np.linalg.norm(y) + eps
+            return numerator / denominator
+        elif x.ndim == 2 and y.ndim == 1:
+            matrix = x
+            vector = y
+        elif x.ndim == 1 and y.ndim == 2:
+            matrix = y
+            vector = x
+        else:
+            raise ValueError("Input array must be two 1D arrays or a 1D array and 1 2D array.")
+
+        numerator = np.sum(matrix * vector, axis=1)
+        denominator = np.linalg.norm(matrix, axis=1) * np.linalg.norm(vector) + eps
+        return numerator / denominator
+
+
+    @staticmethod
+    def cosine_distance(x: np.ndarray, y: np.ndarray) -> float | np.floating:
+        """
+        Calculate the cosine distance between 1-to-1 or 1-to-many cases.
+        - If x and y are both 1D arrays, returns a scaler.
+        - If x is a 1D array and y is a 2D array, returns a 1D array
+        The cosine distance is defined as 1 - the cosine similarity between vectors.
+        """
+        x = np.asarray(x)
+        y = np.asarray(y)
+
+        similarity = DistanceMetrics.cosine_similarity(x, y)
+        return 1 - similarity

@@ -1,5 +1,5 @@
 # DOING:
-1. PAM
+1. None
 
 # Done:
 ## Regression:
@@ -15,5 +15,16 @@
 1. KNN classifier
 2. KNN regressor
 
-## K-means-clustering
+## K-means clustering
 1. K-means-clustering
+
+## Distance metrics
+1. Euclidean distance
+2. Manhattan distance
+3. Cosine similarity
+4. Cosine distance
+
+## K-medoids clustering
+1. K-medoids-clustering
+
+

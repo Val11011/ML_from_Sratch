@@ -1,7 +1,8 @@
 from typing import Tuple
 import numpy as np
+from sklearn.metrics import euclidean_distances
 
-from utils.data_operation import euclidean_distance
+from utils.data_operation import DistanceMetrics
 
 class KMeansClustering:
     """
@@ -31,7 +32,7 @@ class KMeansClustering:
         self.labels = np.zeros(X.shape[0])
         for sample_index in range(X.shape[0]):
             sample = X[sample_index]
-            distances = euclidean_distance(sample, self.centroids)
+            distances = DistanceMetrics.euclidean_distance(sample, self.centroids)
             label = distances.argmin()
             self.labels[sample_index] = label
 
