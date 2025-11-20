@@ -38,7 +38,7 @@ class LogisticRegression:
 
         # Main iteration loop
         for _ in range(self.n_iters):
-            y_pred = self.sigmoid(X.dot(self.weights))
+            y_pred = self.sigmoid.value(X.dot(self.weights))
             loss = self._binary_cross_entropy(y, y_pred)
             loss_history.append(loss)
             grad = 1 / n_samples * X.T.dot(y_pred - y)
@@ -49,6 +49,6 @@ class LogisticRegression:
         self.grad_history = grad_history
 
     def predict(self, X: np.ndarray) -> np.ndarray:
-        y_pred = self.sigmoid(X.dot(self.weights))
+        y_pred = self.sigmoid.value(X.dot(self.weights))
         y_pred = np.round(y_pred).astype(int)
         return y_pred

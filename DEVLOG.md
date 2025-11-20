@@ -1,5 +1,6 @@
 # DOING:
-1. None
+1. 
+
 
 # Done:
 ## Regression:
@@ -27,4 +28,6 @@
 ## K-medoids clustering
 1. K-medoids-clustering
 
-
+## Perceptron
+1. Mean square error loss
+2. Perceptron 

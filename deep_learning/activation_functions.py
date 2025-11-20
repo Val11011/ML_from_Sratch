@@ -1,13 +1,40 @@
+from abc import ABC, abstractmethod
+
 import numpy as np
 
-class Sigmoid:
+class ActivationFunction(ABC):
+    def __init__(self):
+        pass
+
+    @abstractmethod
+    def value(self, x:np.ndarray) -> np.ndarray:
+        raise NotImplementedError()
+
+    @abstractmethod
+    def gradient(self, x:np.ndarray) -> np.ndarray:
+        raise NotImplementedError()
+
+class Sigmoid(ActivationFunction):
     """
-    Sigmoid(x) to get the value of sigmoid function
-    Sigmoid.gradient(x) to get the gradient of sigmoid function
+    Sigmoid function
+    y = 1 / (1 + exp(-x))
     """
-    def __call__(self, x: np.ndarray) -> np.ndarray:
+    def value(self, x:np.ndarray) -> np.ndarray:
         return 1 / (1 + np.exp(-x))
 
+
     def gradient(self, x: np.ndarray) -> np.ndarray:
-        sigmoid_x = self.__call__(x)
+        sigmoid_x = self.value(x)
         return sigmoid_x * (1 - sigmoid_x)
+
+class ReLU(ActivationFunction):
+    """
+    ReLU function
+    y = x if x >= 0
+    y = 0 if x < 0
+    """
+    def value(self, x:np.ndarray) -> np.ndarray:
+        return np.where(x >= 0, x, 0)
+
+    def gradient(self, x: np.ndarray) -> np.ndarray:
+        return np.where(x >= 0, 1, 0)
